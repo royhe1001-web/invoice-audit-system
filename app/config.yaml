@@ -1,0 +1,40 @@
+# 发票报销审核系统 v2.0 配置文件
+
+# 数据路径
+input_csv: "发票报销数据.csv"
+output_dir: "."
+
+# 公司信息
+company_name: "星辰科技有限公司"
+company_tax_id: "91110108MA01A2BC3D"
+
+# 审核规则
+valid_tax_rates: [0.13, 0.09, 0.06, 0.03, 0.0]
+reimbursement_window_days: 180
+tax_tolerance: 0.03
+
+# 部门预算
+dept_budget:
+  财务部: 50000
+  技术部: 80000
+  销售部: 100000
+  市场部: 60000
+  人力资源部: 30000
+  研发部: 80000
+
+# 发票类型与报销类别映射
+invoice_category_map:
+  增值税专用发票: ["采购", "设备", "技术服务", "咨询"]
+  增值税普通发票: ["办公用品", "交通费", "餐饮", "住宿", "其他"]
+  增值税电子普通发票: ["办公用品", "交通费", "餐饮", "通讯费", "其他"]
+  数电发票: ["采购", "设备", "技术服务", "咨询", "办公用品", "交通费", "餐饮", "住宿", "通讯费", "其他"]
+
+# 验证器类型: format / tax_bureau / tax_bureau_manual / third_party
+verifier_type: "format"
+
+# 模拟数据生成
+random_seed: null  # null = 每次随机; 填数字 = 固定种子(可复现)
+n_synthetic_rows: 500
+
+# 报告
+report_title: "发票报销审核报告"
